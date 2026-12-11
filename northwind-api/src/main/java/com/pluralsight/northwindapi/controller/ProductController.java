@@ -43,6 +43,16 @@ public class ProductController {
         return count;
     }
 
+    @GetMapping("/search")
+    public Product getProductByName(@RequestParam String name){
+        for (Product product : products) {
+            if (product.getProductName().equalsIgnoreCase(name)) {
+                return product;
+            }
+        }
+        return null;
+    }
+
     @PostMapping
     public Product addProduct(@RequestBody Product product){
         product.setProductId(products.size() + 1);
