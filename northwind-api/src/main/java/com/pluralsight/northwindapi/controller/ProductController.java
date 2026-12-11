@@ -34,6 +34,15 @@ public class ProductController {
         return null;
     }
 
+    @GetMapping("/count")
+    public int getProductCount(){
+        int count = 1;
+        for (int index = 0; index < products.size() - 1; index++) {
+            count += index;
+        }
+        return count;
+    }
+
     @PostMapping
     public Product addProduct(@RequestBody Product product){
         product.setProductId(products.size() + 1);
