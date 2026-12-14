@@ -1,0 +1,178 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Northwind API
+meta:
+  id: wrk_a373a8a11e7e49e4adb25eeac57998ba
+  created: 1797023786621
+  modified: 1797274956875
+  description: ""
+collection:
+  - url: http://localhost:8080/api/products
+    name: Products LIst
+    meta:
+      id: req_e092ba442d154e10b1f98c84e3f81092
+      created: 1797023855834
+      modified: 1797023888097
+      isPrivate: false
+      description: ""
+      sortKey: -1797023855834
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products/2
+    name: Product
+    meta:
+      id: req_cf423c6b0b654477bff04731db2389fa
+      created: 1797023994433
+      modified: 1797275607731
+      isPrivate: false
+      description: ""
+      sortKey: -1797014776656.5
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products/99
+    name: Empty Body Product
+    meta:
+      id: req_1a1d6b33625842968143c41d494a9a63
+      created: 1797024022237
+      modified: 1797024053980
+      isPrivate: false
+      description: ""
+      sortKey: -1797010237067.75
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products
+    name: New Product (insert)
+    meta:
+      id: req_fd5e5363388e47b29a95d6d77292a589
+      created: 1797024081970
+      modified: 1797024148837
+      isPrivate: false
+      description: ""
+      sortKey: -1797007967273.375
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        { 
+        	"productName": "Mishi Kobe Niku", 
+        	"unitPrice": 97.00 
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products
+    name: New Products List
+    meta:
+      id: req_1d149cc4b36147f9be7f92e8d68e2f8e
+      created: 1797024171467
+      modified: 1797024180769
+      isPrivate: false
+      description: ""
+      sortKey: -1797006832376.1875
+    method: GET
+    body:
+      mimeType: application/json
+      text: ""
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products
+    name: New Products (Key difference)
+    meta:
+      id: req_69dcdc928d394831a31fc4ec445947e8
+      created: 1797024994679
+      modified: 1797025109252
+      isPrivate: false
+      description: ""
+      sortKey: -1797006264927.5938
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        { 
+        	"productname": "Kalbi", 
+        	"unitPrice": 97.00 
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products
+    name: Update Product
+    meta:
+      id: req_6404beacbf3f47aa913f872935306558
+      created: 1797025144409
+      modified: 1797025148964
+      isPrivate: false
+      description: ""
+      sortKey: -1797005981203.2969
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        { 
+        	"productname": "Kalbi", 
+        	"unitPrice": 97.00 
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+environments:
+  name: Base Environment
+  meta:
+    id: env_9f661012104a45b808349d252b8f2ba405c7efac
+    created: 1797023786638
+    modified: 1797023786638
+    isPrivate: false
