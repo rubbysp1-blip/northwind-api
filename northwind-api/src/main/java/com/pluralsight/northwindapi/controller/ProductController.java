@@ -36,12 +36,21 @@ public class ProductController {
 
     @GetMapping("/count")
     public int getProductCount(){
-
+        List<Product> products = productRepository.findAll();
+        if(!products.isEmpty()){
+            return products.size();
+        }
         return 0;
     }
 
     @GetMapping("/search")
     public Product getProductByName(@RequestParam String name){
+        List<Product> products = productRepository.findAll();
+        for(Product product : products){
+            if(product.getProductName().toLowerCase().contains(name)){
+                return product;
+            }
+        }
         return null;
     }
 
