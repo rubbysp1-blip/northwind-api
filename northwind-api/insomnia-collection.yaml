@@ -169,6 +169,60 @@ collection:
         send: true
         store: true
       rebuildPath: true
+  - url: http://localhost:8080/api/suppliers
+    name: Suppliers LIst
+    meta:
+      id: req_2bf3527032204702af947dbe1533ccae
+      created: 1797278873735
+      modified: 1797278882802
+      isPrivate: false
+      description: ""
+      sortKey: -1797005981103.2969
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/suppliers/2
+    name: Supplier
+    meta:
+      id: req_f2b593df8300400a8c3c18e45d86032c
+      created: 1797279618931
+      modified: 1797279629380
+      isPrivate: false
+      description: ""
+      sortKey: -1797005981003.2969
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/suppliers/999
+    name: Empty Supplier
+    meta:
+      id: req_95fb9b01dad74999aafa97689aae0056
+      created: 1797279653361
+      modified: 1797279662758
+      isPrivate: false
+      description: ""
+      sortKey: -1797005839241.1484
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
 environments:
   name: Base Environment
   meta:
