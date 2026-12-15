@@ -20,7 +20,7 @@ public class Product {
     private BigDecimal unitPrice;
 
     @Column(name = "CategoryID")
-    private Integer categoryID;
+    private Integer categoryId;
 
     @Column(name = "UnitsInStock")
     private Integer unitsInStock;
@@ -28,20 +28,20 @@ public class Product {
     public Product() {
     }
 
-    public Product(Integer unitsInStock, Integer categoryID, BigDecimal unitPrice, String productName, Integer productId) {
+    public Product(Integer unitsInStock, Integer categoryId, BigDecimal unitPrice, String productName, Integer productId) {
         this.unitsInStock = unitsInStock;
-        this.categoryID = categoryID;
+        this.categoryId = categoryId;
         this.unitPrice = unitPrice;
         this.productName = productName;
         this.productId = productId;
     }
 
-    public Integer getCategoryID() {
-        return categoryID;
+    public Integer getCategoryId() {
+        return categoryId;
     }
 
-    public void setCategoryID(Integer categoryID) {
-        this.categoryID = categoryID;
+    public void setCategoryId(Integer categoryId) {
+        this.categoryId = categoryId;
     }
 
     public Integer getUnitsInStock() {

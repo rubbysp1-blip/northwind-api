@@ -35,12 +35,8 @@ public class ProductController {
     }
 
     @GetMapping("/count")
-    public int getProductCount(){
-        List<Product> products = productService.getAllProducts();
-        if(!products.isEmpty()){
-            return products.size();
-        }
-        return 0;
+    public long getProductCount(){
+        return productService.getProductCount();
     }
 
     @GetMapping("/search")
