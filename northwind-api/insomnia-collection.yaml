@@ -7,222 +7,420 @@ meta:
   modified: 1797274956875
   description: ""
 collection:
-  - url: http://localhost:8080/api/products
-    name: Products LIst
+  - name: Product CRUD Testing
     meta:
-      id: req_e092ba442d154e10b1f98c84e3f81092
-      created: 1797023855834
-      modified: 1797023888097
-      isPrivate: false
+      id: fld_8fae3b361805441ab0b7cb93cbd8699a
+      created: 1797364296802
+      modified: 1797364296802
+      sortKey: -1797364296803
       description: ""
-      sortKey: -1797023855834
-    method: GET
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
-  - url: http://localhost:8080/api/products/2
-    name: Product
+    children:
+      - url: http://localhost:8080/api/products/80
+        name: Update Product
+        meta:
+          id: req_6404beacbf3f47aa913f872935306558
+          created: 1797025144409
+          modified: 1797364680014
+          isPrivate: false
+          description: ""
+          sortKey: -1797364340618
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"unitsInStock": null,
+            	"categoryId": null,
+            	"unitPrice": 97.00,
+            	"productName": "Mishi Kobe Niku"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products
+        name: New Product 2(insert)
+        meta:
+          id: req_64fcc2f6b9b44d928390e90155333b35
+          created: 1797357174070
+          modified: 1797364340891
+          isPrivate: false
+          description: ""
+          sortKey: -1797364340818
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            { 
+            	"productName": "Mishi Kobe Niku", 
+            	"unitPrice": 97.00 
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products/80
+        name: Product
+        meta:
+          id: req_aff0f504707a456db44f98739d0f4f46
+          created: 1797357280390
+          modified: 1797364345424
+          isPrivate: false
+          description: ""
+          sortKey: -1797364340718
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products/78
+        name: DELETE Product
+        meta:
+          id: req_bf862761cea042c185c0979426b5edcf
+          created: 1797365178253
+          modified: 1797365246415
+          isPrivate: false
+          description: ""
+          sortKey: -1797364340518
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products
+        name: Products LIst
+        meta:
+          id: req_872800b73fac427eab000e34fb1bb32e
+          created: 1797368902587
+          modified: 1797368902587
+          isPrivate: false
+          description: ""
+          sortKey: -1797364340868
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Product Search
     meta:
-      id: req_cf423c6b0b654477bff04731db2389fa
-      created: 1797023994433
-      modified: 1797275607731
-      isPrivate: false
+      id: fld_8de3f20dff064744a674f0366581e8f9
+      created: 1797368885876
+      modified: 1797368885876
+      sortKey: -1797368885877
       description: ""
-      sortKey: -1797014776656.5
-    method: GET
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
-  - url: http://localhost:8080/api/products/99
-    name: Empty Body Product
+    children:
+      - url: http://localhost:8080/api/products
+        name: Products LIst
+        meta:
+          id: req_e092ba442d154e10b1f98c84e3f81092
+          created: 1797023855834
+          modified: 1797368904998
+          isPrivate: false
+          description: ""
+          sortKey: -1797368904826
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products/search?name=ch
+        name: Search Product By Name
+        meta:
+          id: req_28251d7a87aa4aacaef73395cc102a05
+          created: 1797368931385
+          modified: 1797368964052
+          isPrivate: false
+          description: ""
+          sortKey: -1797366622847
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products/category/1
+        name: Product List By Category
+        meta:
+          id: req_1ce787d53fb84877acc05e4041ea7eef
+          created: 1797369072042
+          modified: 1797369082238
+          isPrivate: false
+          description: ""
+          sortKey: -1797365481857.5
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Product Database
     meta:
-      id: req_1a1d6b33625842968143c41d494a9a63
-      created: 1797024022237
-      modified: 1797024053980
-      isPrivate: false
+      id: fld_aba0c908f9cf4c7db78413090765cc30
+      created: 1797372381427
+      modified: 1797372420091
+      sortKey: -1797005839141.1484
       description: ""
-      sortKey: -1797010237067.75
-    method: GET
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
-  - url: http://localhost:8080/api/products
-    name: New Product (insert)
+    children:
+      - url: http://localhost:8080/api/products/2
+        name: Product
+        meta:
+          id: req_cf423c6b0b654477bff04731db2389fa
+          created: 1797023994433
+          modified: 1797372394588
+          isPrivate: false
+          description: ""
+          sortKey: -1797372391040
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products/99
+        name: Empty Body Product
+        meta:
+          id: req_1a1d6b33625842968143c41d494a9a63
+          created: 1797024022237
+          modified: 1797372396240
+          isPrivate: false
+          description: ""
+          sortKey: -1797372390940
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products
+        name: New Product (insert)
+        meta:
+          id: req_fd5e5363388e47b29a95d6d77292a589
+          created: 1797024081970
+          modified: 1797372397838
+          isPrivate: false
+          description: ""
+          sortKey: -1797372390840
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            { 
+            	"productName": "Mishi Kobe Niku", 
+            	"unitPrice": 97.00 
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products
+        name: New Products List
+        meta:
+          id: req_1d149cc4b36147f9be7f92e8d68e2f8e
+          created: 1797024171467
+          modified: 1797372399831
+          isPrivate: false
+          description: ""
+          sortKey: -1797372390740
+        method: GET
+        body:
+          mimeType: application/json
+          text: ""
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products
+        name: New Products (Key difference)
+        meta:
+          id: req_69dcdc928d394831a31fc4ec445947e8
+          created: 1797024994679
+          modified: 1797372401909
+          isPrivate: false
+          description: ""
+          sortKey: -1797372390640
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            { 
+            	"productname": "Kalbi", 
+            	"unitPrice": 97.00 
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products/80
+        name: Update Product
+        meta:
+          id: req_ff3b86fabc6a49b9aa82f451dd252d68
+          created: 1797357345121
+          modified: 1797372404014
+          isPrivate: false
+          description: ""
+          sortKey: -1797372390540
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            { 
+            	"productname": "Kalbi", 
+            	"unitPrice": 97.00 
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products
+        name: Products LIst
+        meta:
+          id: req_0ffec94e07804adc94bcafbbfe42bef7
+          created: 1797364361483
+          modified: 1797372391204
+          isPrivate: false
+          description: ""
+          sortKey: -1797372391140
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Suppliers Database
     meta:
-      id: req_fd5e5363388e47b29a95d6d77292a589
-      created: 1797024081970
-      modified: 1797024148837
-      isPrivate: false
+      id: fld_b9200da87a70448a9b712d6da8b34cbd
+      created: 1797372463098
+      modified: 1797372488589
+      sortKey: -1797005839191.1484
       description: ""
-      sortKey: -1797007967273.375
-    method: POST
-    body:
-      mimeType: application/json
-      text: |-
-        { 
-        	"productName": "Mishi Kobe Niku", 
-        	"unitPrice": 97.00 
-        }
-    headers:
-      - name: Content-Type
-        value: application/json
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
-  - url: http://localhost:8080/api/products
-    name: New Products List
-    meta:
-      id: req_1d149cc4b36147f9be7f92e8d68e2f8e
-      created: 1797024171467
-      modified: 1797024180769
-      isPrivate: false
-      description: ""
-      sortKey: -1797006832376.1875
-    method: GET
-    body:
-      mimeType: application/json
-      text: ""
-    headers:
-      - name: Content-Type
-        value: application/json
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
-  - url: http://localhost:8080/api/products
-    name: New Products (Key difference)
-    meta:
-      id: req_69dcdc928d394831a31fc4ec445947e8
-      created: 1797024994679
-      modified: 1797025109252
-      isPrivate: false
-      description: ""
-      sortKey: -1797006264927.5938
-    method: POST
-    body:
-      mimeType: application/json
-      text: |-
-        { 
-        	"productname": "Kalbi", 
-        	"unitPrice": 97.00 
-        }
-    headers:
-      - name: Content-Type
-        value: application/json
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
-  - url: http://localhost:8080/api/products
-    name: Update Product
-    meta:
-      id: req_6404beacbf3f47aa913f872935306558
-      created: 1797025144409
-      modified: 1797025148964
-      isPrivate: false
-      description: ""
-      sortKey: -1797005981203.2969
-    method: PUT
-    body:
-      mimeType: application/json
-      text: |-
-        { 
-        	"productname": "Kalbi", 
-        	"unitPrice": 97.00 
-        }
-    headers:
-      - name: Content-Type
-        value: application/json
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
-  - url: http://localhost:8080/api/suppliers
-    name: Suppliers LIst
-    meta:
-      id: req_2bf3527032204702af947dbe1533ccae
-      created: 1797278873735
-      modified: 1797278882802
-      isPrivate: false
-      description: ""
-      sortKey: -1797005981103.2969
-    method: GET
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
-  - url: http://localhost:8080/api/suppliers/2
-    name: Supplier
-    meta:
-      id: req_f2b593df8300400a8c3c18e45d86032c
-      created: 1797279618931
-      modified: 1797279629380
-      isPrivate: false
-      description: ""
-      sortKey: -1797005981003.2969
-    method: GET
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
-  - url: http://localhost:8080/api/suppliers/999
-    name: Empty Supplier
-    meta:
-      id: req_95fb9b01dad74999aafa97689aae0056
-      created: 1797279653361
-      modified: 1797279662758
-      isPrivate: false
-      description: ""
-      sortKey: -1797005839241.1484
-    method: GET
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
+    children:
+      - url: http://localhost:8080/api/suppliers
+        name: Suppliers LIst
+        meta:
+          id: req_2bf3527032204702af947dbe1533ccae
+          created: 1797278873735
+          modified: 1797372505236
+          isPrivate: false
+          description: ""
+          sortKey: -1797372505149
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/suppliers/2
+        name: Supplier
+        meta:
+          id: req_f2b593df8300400a8c3c18e45d86032c
+          created: 1797279618931
+          modified: 1797372507204
+          isPrivate: false
+          description: ""
+          sortKey: -1797372505049
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/suppliers/999
+        name: Empty Supplier
+        meta:
+          id: req_95fb9b01dad74999aafa97689aae0056
+          created: 1797279653361
+          modified: 1797372509296
+          isPrivate: false
+          description: ""
+          sortKey: -1797372504949
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
 environments:
   name: Base Environment
   meta:
