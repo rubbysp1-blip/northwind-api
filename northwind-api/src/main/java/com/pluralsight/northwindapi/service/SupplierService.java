@@ -1,5 +1,6 @@
 package com.pluralsight.northwindapi.service;
 
+import com.pluralsight.northwindapi.model.Product;
 import com.pluralsight.northwindapi.model.Supplier;
 import com.pluralsight.northwindapi.repository.SupplierRepository;
 import org.springframework.stereotype.Service;
@@ -25,5 +26,22 @@ public class SupplierService {
 
     public Long getSupplierCount(){
         return supplierRepository.count();
+    }
+
+    public Supplier addSupplier(Supplier supplier){
+        return supplierRepository.save(supplier);
+    }
+
+    public boolean supplierExist(int id){
+        return supplierRepository.existsById(id);
+    }
+
+    public Supplier updateSupplier(int id, Supplier supplier){
+        supplier.setSupplierId(id);
+        return supplierRepository.save(supplier);
+    }
+
+    public void deleteSupplier(int id) {
+        supplierRepository.deleteById(id);
     }
 }
