@@ -23,6 +23,14 @@ public class ProductService {
         return productRepository.findById(id);
     }
 
+    public List<Product> getProductByName(String name){
+        return productRepository.findByProductNameContainingIgnoreCase(name);
+    }
+
+    public List<Product> getProductsByCategory(int category){
+        return productRepository.findByCategoryId(category);
+    }
+
     public Long getProductCount(){
         return productRepository.count();
     }

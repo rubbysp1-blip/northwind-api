@@ -40,14 +40,13 @@ public class ProductController {
     }
 
     @GetMapping("/search")
-    public Product getProductByName(@RequestParam String name){
-        List<Product> products = productService.getAllProducts();
-        for(Product product : products){
-            if(product.getProductName().toLowerCase().contains(name)){
-                return product;
-            }
-        }
-        return null;
+    public List<Product> searchProduct(@RequestParam String name){
+        return productService.getProductByName(name);
+    }
+
+    @GetMapping("/category/{categoryId}")
+    public List<Product> searchByCategory(@PathVariable int categoryId){
+        return productService.getProductsByCategory(categoryId);
     }
 
     @PostMapping

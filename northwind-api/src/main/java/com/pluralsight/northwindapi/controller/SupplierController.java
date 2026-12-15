@@ -40,15 +40,10 @@ public class SupplierController {
         return supplierService.getSupplierCount();
     }
 
+
     @GetMapping("/search")
-    public Supplier getSupplierByName(@RequestParam String name){
-        List<Supplier> suppliers = supplierService.getAllSuppliers();
-        for(Supplier supplier : suppliers){
-            if(supplier.getCompanyName().toLowerCase().contains(name)){
-                return supplier;
-            }
-        }
-        return null;
+    public List<Supplier> searchProduct(@RequestParam String name){
+        return supplierService.getCompanyByName(name);
     }
 
     @PostMapping

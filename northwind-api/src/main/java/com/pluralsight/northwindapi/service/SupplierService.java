@@ -32,6 +32,10 @@ public class SupplierService {
         return supplierRepository.save(supplier);
     }
 
+    public List<Supplier> getCompanyByName(String name){
+        return supplierRepository.findByCompanyNameContainingIgnoreCase(name);
+    }
+
     public boolean supplierExist(int id){
         return supplierRepository.existsById(id);
     }
