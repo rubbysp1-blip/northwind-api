@@ -1,5 +1,6 @@
 package com.pluralsight.northwindapi.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
@@ -40,6 +41,14 @@ public class Product {
         this.unitPrice = unitPrice;
         this.productName = productName;
         this.productId = productId;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 
     public Integer getCategoryId() {
