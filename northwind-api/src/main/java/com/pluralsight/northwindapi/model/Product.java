@@ -22,8 +22,14 @@ public class Product {
     @Column(name = "CategoryID")
     private Integer categoryId;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "CategoryID", insertable = false, updatable = false)
+    private Category category;
+
     @Column(name = "UnitsInStock")
     private Integer unitsInStock;
+
+
 
     public Product() {
     }

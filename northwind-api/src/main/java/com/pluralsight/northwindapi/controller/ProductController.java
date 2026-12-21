@@ -27,11 +27,13 @@ public class ProductController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Product> getProductById(@PathVariable int id) {
-        Optional<Product> product =productService.getProductById(id);
-        if(product.isPresent()){
-            return ResponseEntity.ok(product.get());
-        }
-        return (ResponseEntity.notFound().build());
+        Optional<Product> product = productService.getProductById(id);
+        return product.map(ResponseEntity::ok).orElseGet(() -> (ResponseEntity.notFound().build()));
+//        Optional<Product> product =productService.getProductById(id);
+//        if(product.isPresent()){
+//            return ResponseEntity.ok(product.get());
+//        }
+//        return (ResponseEntity.notFound().build());
     }
 
     @GetMapping("/count")
@@ -41,7 +43,7 @@ public class ProductController {
 
     @GetMapping("/search")
     public List<Product> searchProduct(@RequestParam String name){
-        return productService.getProductByName(name);
+        return productService.searchProductByName(name);
     }
 
     @GetMapping("/category/{categoryId}")

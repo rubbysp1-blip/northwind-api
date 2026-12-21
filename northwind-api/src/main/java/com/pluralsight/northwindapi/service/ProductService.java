@@ -16,14 +16,14 @@ public class ProductService {
     }
 
     public List<Product> getAllProducts() {
-        return productRepository.findAll();
+        return productRepository.findAllWithCategory();
     }
 
     public Optional<Product> getProductById(int id) {
         return productRepository.findById(id);
     }
 
-    public List<Product> getProductByName(String name){
+    public List<Product> searchProductByName(String name){
         return productRepository.findByProductNameContainingIgnoreCase(name);
     }
 
