@@ -5,6 +5,7 @@ import com.pluralsight.northwindapi.model.Product;
 import com.pluralsight.northwindapi.service.ProductService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,11 +30,6 @@ public class ProductController {
     public ResponseEntity<Product> getProductById(@PathVariable int id) {
         Optional<Product> product = productService.getProductById(id);
         return product.map(ResponseEntity::ok).orElseGet(() -> (ResponseEntity.notFound().build()));
-//        Optional<Product> product =productService.getProductById(id);
-//        if(product.isPresent()){
-//            return ResponseEntity.ok(product.get());
-//        }
-//        return (ResponseEntity.notFound().build());
     }
 
     @GetMapping("/count")
@@ -52,12 +48,14 @@ public class ProductController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Product> addProduct(@RequestBody Product product){
         Product savedProduct = productService.addProduct(product);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Product> updateProduct(@PathVariable int id, @RequestBody Product product) {
         if (!productService.productExists(id)) {
             return ResponseEntity.notFound().build();
@@ -67,6 +65,7 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteProduct(@PathVariable int id) {
         if (!productService.productExists(id)) {
             return ResponseEntity.notFound().build();
