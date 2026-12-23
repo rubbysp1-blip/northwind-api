@@ -1,11 +1,13 @@
 package com.pluralsight.northwindapi.service;
 
-import com.pluralsight.northwindapi.model.Order;
-import com.pluralsight.northwindapi.model.OrderDetail;
+import com.pluralsight.northwindapi.model.*;
 import com.pluralsight.northwindapi.repository.OrderDetailRepository;
 import com.pluralsight.northwindapi.repository.OrderRepository;
+import com.pluralsight.northwindapi.repository.ProductRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -13,10 +15,12 @@ import java.util.Optional;
 public class OrderService {
     private final OrderRepository orderRepository;
     private final OrderDetailRepository orderDetailRepository;
+    private final ProductRepository productRepository;
 
-    public OrderService(OrderRepository orderRepository, OrderDetailRepository orderDetailRepository) {
+    public OrderService(OrderRepository orderRepository, OrderDetailRepository orderDetailRepository, ProductRepository productRepository) {
         this.orderRepository = orderRepository;
         this.orderDetailRepository = orderDetailRepository;
+        this.productRepository = productRepository;
     }
 
     public List<Order> getAllOrders() {
@@ -37,6 +41,31 @@ public class OrderService {
 
     public List<OrderDetail> getOrderDetails(int orderId) {
         return orderDetailRepository.findByOrderId(orderId);
+    }
+
+    @Transactional
+    public Order addOrderWithDetails(OrderRequest orderRequest) {
+
+        Order order = new Order();
+        order.setEmployeeId(orderRequest.getEmployeeId());
+        order.setCustomerId(orderRequest.getCustomerId());
+        order.setOrderDate(LocalDate.now());
+        Order savedOrder = addOrder(order);
+
+        for(OrderItem orderId : orderRequest.getItems()){
+            Optional<Product> product = productRepository.findById(orderId.getProductId());
+            if(product.isEmpty()){
+                throw new InvalidOrderException("Invalid Order");
+            }
+            OrderDetail orderDetail = new OrderDetail();
+            orderDetail.setOrderId(savedOrder.getOrderId());
+            orderDetail.setProductId(orderId.getProductId());
+            orderDetail.setUnitPrice(product.get().getUnitPrice());
+            orderDetail.setQuantity(orderId.getQuantity());
+            orderDetailRepository.save(orderDetail);
+
+        }
+        return savedOrder;
     }
 
     public Order addOrder(Order order){
